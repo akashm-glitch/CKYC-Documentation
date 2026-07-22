@@ -1,0 +1,953 @@
+<title>CKYC Search &amp; Download — API Documentation</title>
+<style>
+  :root{
+    --ink:#1b2032; --muted:#5d6577; --faint:#8b92a5;
+    --line:#e6e8ef; --line-soft:#eef0f5;
+    --accent:#5157e8; --accent-ink:#3f45c9; --accent-wash:#eef1fe;
+    --chip-bg:#f2f3f8; --chip-line:#e2e5ee;
+    --code-bg:#1e2233; --code-ink:#d7dbeb; --code-line:#2a2f45;
+    --str:#d8c078; --key:#a5b4ff; --flag:#8a93b8; --cmt:#6b7290;
+    --warn-bg:#fdf6e7; --warn-line:#e0a828; --warn-ink:#8a5f0e;
+    --ok-bg:#e7f5ec; --ok-ink:#1d7a44;
+    --get:#7cc4ff; --post:#8fd9a8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  .topbar{border-bottom:1px solid var(--line);padding:14px 32px;display:flex;align-items:center;gap:12px}
+  .topbar .hv-mark{flex:none}
+  .topbar .brand{font-weight:650;font-size:13.5px;letter-spacing:.18em;color:#3b3f46}
+  .flow{margin:22px 0 26px;border:1px solid var(--line);border-radius:10px;padding:16px 8px 4px;overflow-x:auto;background:#fff}
+  .flow svg{display:block;margin:0 auto;max-width:100%;height:auto}
+  .flow figcaption{font-size:12.5px;color:var(--faint);text-align:center;padding:8px 12px 10px}
+  figure.flow{margin-left:0;margin-right:0}
+  footer .lockup{display:flex;align-items:center;gap:8px;font-weight:650;letter-spacing:.16em;font-size:12px;color:#3b3f46}
+  .topbar .sep{color:var(--faint)}
+  .topbar .doc{color:var(--muted);font-size:14px}
+  .topbar .conf{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn-ink);background:var(--warn-bg);border:1px solid #f0dcae;padding:3px 10px;border-radius:999px;font-weight:600}
+
+  .page{max-width:1180px;margin:0 auto;padding:40px 32px 96px;display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:64px}
+  main{max-width:800px;min-width:0}
+
+  .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-wash);border-radius:999px;padding:5px 14px;margin-bottom:18px}
+  h1{font-size:40px;line-height:1.15;letter-spacing:-.025em;margin:0 0 14px;font-weight:750;text-wrap:balance}
+  .lede{font-size:17.5px;color:var(--muted);max-width:62ch;margin:0 0 8px}
+
+  h2{font-size:26px;letter-spacing:-.02em;margin:64px 0 6px;font-weight:700;text-wrap:balance;scroll-margin-top:24px}
+  h3{font-size:19px;letter-spacing:-.012em;margin:36px 0 4px;font-weight:650;scroll-margin-top:24px}
+  h4{font-size:16px;margin:26px 0 2px;font-weight:650}
+  .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin:60px 0 -2px}
+  .eyebrow + h2{margin-top:6px}
+  p{margin:10px 0;max-width:70ch}
+  section > p, .step p{color:#333a4e}
+  a{color:var(--accent-ink)}
+  hr{border:0;border-top:1px solid var(--line);margin:56px 0 0}
+
+  code{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;
+    background:var(--chip-bg);border:1px solid var(--chip-line);border-radius:6px;padding:1px 6px;color:#343b52}
+  .code{position:relative;background:var(--code-bg);border-radius:10px;margin:14px 0;overflow:hidden}
+  .code pre{margin:0;padding:18px 20px;overflow-x:auto;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;color:var(--code-ink)}
+  .code pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+  .code .copy{position:absolute;top:10px;right:10px;background:#2a2f45;color:#aeb6d3;border:1px solid #363c58;border-radius:6px;
+    font:600 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:6px 10px;cursor:pointer}
+  .code .copy:hover{color:#fff;border-color:#4a5177}
+  .code .copy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .k{color:var(--key)} .s{color:var(--str)} .f{color:var(--flag)} .c{color:var(--cmt)}
+
+  .endpoint{display:flex;align-items:center;gap:14px;background:var(--code-bg);border-radius:10px;padding:13px 18px;margin:16px 0 6px;overflow-x:auto}
+  .endpoint code{background:none;border:0;color:#e6e9f5;font-size:14px;white-space:nowrap;padding:0}
+  .method{font:700 11.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em;padding:5px 9px;border-radius:5px;flex:none}
+  .method.post{color:#0c3d20;background:var(--post)}
+  .method.get{color:#0a2f52;background:var(--get)}
+
+  .note{border-radius:10px;padding:16px 20px;margin:18px 0;font-size:15px}
+  .note p{margin:6px 0;max-width:none}
+  .note .nt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:2px}
+  .note.info{background:var(--accent-wash);border-left:3px solid var(--accent)}
+  .note.info .nt{color:var(--accent-ink)}
+  .note.warn{background:var(--warn-bg);border-left:3px solid var(--warn-line)}
+  .note.warn .nt{color:var(--warn-ink)}
+  .note .ic{width:16px;height:16px;flex:none}
+
+  .tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th{font-size:12.5px;letter-spacing:.02em;text-align:left;color:#454d63;background:#f8f9fc;font-weight:650}
+  th,td{padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td code{white-space:nowrap}
+  td{color:#333a4e}
+  .num{font-variant-numeric:tabular-nums}
+
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:2.5px 8px;vertical-align:2px;margin-left:8px}
+  .badge.ok{background:var(--ok-bg);color:var(--ok-ink)}
+  .badge.cond{background:var(--warn-bg);color:var(--warn-ink)}
+
+  .steps{counter-reset:st;margin:20px 0;padding:0;list-style:none}
+  .steps>li{position:relative;padding:0 0 22px 44px;border-left:1px solid var(--line);margin-left:14px}
+  .steps>li:last-child{padding-bottom:4px;border-left-color:transparent}
+  .steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:-15px;top:-2px;width:28px;height:28px;border-radius:999px;
+    background:#fff;border:1.5px solid var(--accent);color:var(--accent-ink);font:700 13px/26px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}
+  .steps h4{margin:0 0 2px}
+  .steps p{margin:4px 0}
+
+  .tabs{margin:16px 0}
+  .tabbar{display:flex;gap:24px;border-bottom:2px solid var(--line);margin-bottom:0;flex-wrap:wrap}
+  .tabbar button{appearance:none;background:none;border:0;padding:8px 2px 10px;font:600 14.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-2px}
+  .tabbar button[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+  .tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .tabpanel{display:none}
+  .tabpanel.active{display:block}
+
+  .toc{position:sticky;top:28px;align-self:start;font-size:13.5px;max-height:calc(100vh - 56px);overflow-y:auto;padding-bottom:24px}
+  .toc .toct{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .toc a{display:block;color:var(--muted);text-decoration:none;padding:4.5px 0 4.5px 14px;border-left:2px solid var(--line);line-height:1.4}
+  .toc a.sub{padding-left:28px;font-size:12.8px}
+  .toc a:hover{color:var(--ink)}
+  .toc a.on{color:var(--accent-ink);border-left-color:var(--accent);font-weight:600}
+  .toc .tocg{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:12px 0 2px;padding-left:14px;border-left:2px solid var(--line)}
+
+  .kit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+  .kit .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kit .card .fn{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;font-weight:600;color:var(--accent-ink)}
+  .kit .card p{font-size:13.5px;color:var(--muted);margin:5px 0 0}
+
+  footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:1020px){
+    .page{grid-template-columns:1fr;gap:0}
+    .toc{display:none}
+    h1{font-size:32px}
+  }
+  @media print{
+    .toc,.copy,.topbar .conf{display:none}
+    td code{white-space:normal;word-break:break-word}
+    .page{grid-template-columns:1fr;padding:0 8px}
+    body{font-size:13px}
+    h1{font-size:28px}
+    h2{margin-top:36px}
+    .code pre{white-space:pre-wrap;word-break:break-all;font-size:11px}
+    .endpoint,.code,.flow{break-inside:avoid}
+    .note{break-inside:avoid}
+    tr{break-inside:avoid}
+    a{text-decoration:none;color:var(--ink)}
+  }
+
+  @media print{
+    .tabbar{display:none}
+    .tabpanel{display:block !important}
+    .tabpanel::before{content:attr(data-tabname);display:block;font-weight:650;font-size:12.5px;color:#3f45c9;margin:12px 0 2px}
+  }
+</style>
+
+<div class="topbar">
+  <svg class="hv-mark" width="28" height="24" viewBox="0 0 120 104" fill="#3b3f46" aria-hidden="true"><polygon points="6,11 9.5,4 13,11 13,93 9.5,100 6,93"/><polygon points="21,14 30,4 39,14 39,90 30,100 21,90"/><rect x="39" y="46" width="42" height="16"/><rect x="45" y="68" width="30" height="5"/><polygon points="81,14 90,4 99,14 99,90 90,100 81,90"/><polygon points="107,11 110.5,4 114,11 114,93 110.5,100 107,93"/></svg>
+  <span class="brand">HYPERVERGE</span>
+  <span class="sep">/</span>
+  <span class="doc">CKYC Integration Docs</span>
+  <span class="conf">Confidential</span>
+</div>
+
+<div class="page">
+<main>
+
+  <span class="pill">CKYC Search &amp; Download Service · API Reference</span>
+  <h1>CKYC Search &amp; Download — API Documentation</h1>
+  <p class="lede">REST APIs for searching KYC records and downloading them — with consent — from CKYCRR 2.0, served by the HyperVerge-managed Search &amp; Download service. The service is a thin pass-through: you send CERSAI's own request envelope in plain text, all CERSAI-facing security (mTLS, OAuth, JWE/JWS payload encryption and signing) is applied inside the service, and CERSAI's decrypted response is returned to you verbatim.</p>
+
+<div class="eyebrow">API Description</div><h2 id="objective">Objective</h2>
+<p>The Search &amp; Download service provides a managed interface for Regulated Entities (REs) to <strong>search</strong> the CKYC registry by any CERSAI modality and to <strong>download</strong> full KYC records after obtaining customer consent. CERSAI's four-layer security stack — mTLS certificates, OAuth bearer tokens, JWE payload encryption and JWS signing — is handled entirely inside the service; your applications work with plain-text JSON only.</p>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Dumb-pipe passthrough</div><p>Request bodies are CERSAI's own envelope with <code>ckycInq.encryptedData</code> as plaintext JSON. The service applies the security layers and forwards everything else <strong>verbatim</strong> — there is no field translation, no derived values, and no CERSAI-specific validation. CERSAI's own "missing required property" errors bubble back to you unchanged.</p></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Consent-gated download</div><p>A KYC record can only be fetched via <a href="#dl-get">Download Get</a> after one of the three consent flows (OTP, PHYSICAL, FACEAUTH) completes. Consent is recorded and enforced by <strong>CERSAI's registry</strong> — calling <code>/download/get</code> is always forwarded verbatim, and any consent error is CERSAI's own, returned verbatim. Downloaded records are returned to you and never persisted by the service.</p></div>
+<p>This solution provides the following APIs:</p>
+<div class="tbl"><table><tr><th>API</th><th>Endpoint</th><th>Purpose</th></tr><tr><td>Search API</td><td><code>POST /api/v1/search</code></td><td>Searches the registry by CKYC number, OVD, demographics, mobile, VC or photo</td></tr><tr><td>Download Initiate API</td><td><code>POST /api/v1/download/initiate</code></td><td>Starts a download journey — returns <code>downloadRefId</code> and triggers the OTP</td></tr><tr><td>Download Validate API</td><td><code>POST /api/v1/download/validate</code></td><td>Auth-factor validation — <strong>PHYSICAL / FACEAUTH consent flows only</strong></td></tr><tr><td>Validate OTP API</td><td><code>POST /api/v1/download/validate-otp</code></td><td>Verifies the customer's OTP — CERSAI records consent in its registry (OTP flow)</td></tr><tr><td>Resend OTP API</td><td><code>POST /api/v1/download/resend-otp</code></td><td>Re-sends the OTP for an initiated download</td></tr><tr><td>Upload Consent API</td><td><code>POST /api/v1/download/upload-consent</code></td><td>Uploads the signed consent document — CERSAI records consent in its registry (PHYSICAL flow)</td></tr><tr><td>Face Auth API</td><td><code>POST /api/v1/download/face-auth</code></td><td>Verifies the customer's photo — CERSAI records consent in its registry (FACEAUTH flow)</td></tr><tr><td>Download Get API</td><td><code>POST /api/v1/download/get</code></td><td>Fetches the full KYC record (consent enforced by CERSAI's registry)</td></tr><tr><td>Health APIs</td><td><code>GET /health</code> · <code>GET /health/ready</code></td><td>Liveness and readiness probes (no credentials required)</td></tr></table></div>
+
+<div class="eyebrow">Conventions</div><h2 id="conventions">Common conventions</h2>
+<h3 id="std-headers">Base URL and standard headers</h3>
+<p>All business APIs live under <code>{{Hyperverge_BASE_URL}}/api/v1</code>. Every call carries a single <code>X-API-Key</code> header; <code>X-Correlation-ID</code> is optional but recommended — re-send the same UUID on every call of a download journey to thread it.</p>
+<div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge during onboarding (compared server-side against a bcrypt hash)</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id. Honored when a valid UUID; generated by the service when omitted; a non-UUID value is rejected with 400. Always echoed on the response (body field + <code>X-Correlation-ID</code> response header). Re-send the same UUID across a download journey to thread it. Quote it in support requests</td><td>UUID v4</td></tr></table></div>
+<h3 id="envelope">Request envelope</h3>
+<p>Every request body is CERSAI's own envelope, in plain text. The <code>ckycInq.encryptedData</code> object is <strong>plaintext JSON</strong> — the service encrypts and signs it for you. The envelope plumbing fields <code>reId</code>, <code>requestId</code> and <code>timestamp</code> are filled by the service <em>only when absent</em>; everything you send is forwarded verbatim.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",                  // optional — filled by the service when omitted
+  "requestId": "&lt;UUID&gt;",             // optional — filled by the service when omitted
+  "timestamp": "&lt;ISO-8601&gt;",         // optional — filled by the service when omitted
+  "downloadRefId": "&lt;from Initiate&gt;",// download calls after Initiate only
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",        // INDIVIDUAL | LEGAL
+    "searchOption": "CKYC",          // Search only
+    "consentType": "PHYSICAL",       // Download Validate only
+    "encryptedData": { }             // plaintext JSON — encrypted by the service
+  }
+}</code></pre></div>
+<h3 id="response-contract">Success responses</h3>
+<p>A success response is CERSAI's <strong>decrypted plain-text body, verbatim</strong>. The only addition made by the service is the <code>correlationId</code> — as a body field and as the <code>X-Correlation-ID</code> response header. There is no wrapper <code>status</code> or <code>statusCode</code>; fields like <code>success</code>, <code>message</code> and <code>data</code> are CERSAI's own.</p>
+<h3 id="error-contract">Error responses</h3>
+<p>Every failure — whether raised at the edge or by CERSAI — returns <strong>one uniform error object</strong>. For CERSAI failures, CERSAI's error fields are included verbatim alongside <code>message</code> and <code>code</code>. See <a href="#errors">Errors</a> for live examples of each code.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "&lt;human-readable description&gt;",
+  "code": "&lt;error code&gt;",
+  // ...any CERSAI error fields, verbatim...
+  "correlationId": "&lt;UUID&gt;"
+}</code></pre></div>
+<h3 id="correlation-idempotency">Correlation semantics</h3>
+<p><strong>Correlation.</strong> Re-send the same <code>X-Correlation-ID</code> (UUID) across a whole journey — Search → Initiate → consent step → Get — and every response and support trail lines up under it; the service honors the UUID you send. If you omit it the service generates one per request; if you send a non-UUID the request is rejected (<code>400 WRAP_VALIDATION_FAILED</code>). Within a download journey, <code>downloadRefId</code> from Initiate is also carried in every request body.</p>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Edge validation is deliberately minimal</div><p>The service validates only generic formats (email, phone, name), the <code>X-Correlation-ID</code> UUID shape, and an XSS/SQL-injection input guard. Everything CERSAI-specific — required fields, enums, OVD codes — is validated by CERSAI and its errors are passed back verbatim.</p></div>
+
+<div class="eyebrow">Flows</div><h2 id="flows">Consent flows at a glance</h2>
+<p>Search is a single call. Download is a short journey: <strong>Initiate</strong> returns a <code>downloadRefId</code>, one of three consent flows is completed against it, and <strong>Get</strong> releases the record. Consent is obtained <strong>once per CKYC record per RE</strong> — once recorded in CERSAI's registry, subsequent downloads of the same record can go straight to Get.</p>
+
+<figure class="flow">
+<svg width="660" height="100" viewBox="0 0 660 100" role="img" aria-label="Flow A — Search">
+  <defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98a0b3"/></marker></defs>
+  <rect x="10" y="22" width="140" height="48" rx="8" fill="#fff" stroke="#d8dce8"/>
+  <text x="80" y="43" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">RE application</text>
+  <text x="80" y="59" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#8b92a5">plain-text envelope</text>
+  <line x1="152" y1="46" x2="208" y2="46" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arA)"/>
+  <rect x="212" y="22" width="200" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="312" y="43" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Search</text>
+  <text x="312" y="59" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#3f45c9">POST /api/v1/search</text>
+  <text x="312" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">any modality · single call</text>
+  <line x1="414" y1="46" x2="470" y2="46" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arA)"/>
+  <rect x="474" y="22" width="176" height="48" rx="8" fill="#fff" stroke="#d8dce8"/>
+  <text x="562" y="43" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Matches</text>
+  <text x="562" y="59" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="#8b92a5">ckycNo · ckycRefNo</text>
+</svg>
+<figcaption>Flow A — Search: one call, any modality (CKYC / OVD / DEMOGRAPHIC / MOBILE / VC / PHOTO).</figcaption>
+</figure>
+
+<figure class="flow">
+<svg width="720" height="104" viewBox="0 0 720 104" role="img" aria-label="Flow B — Download with OTP consent">
+  <defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98a0b3"/></marker></defs>
+  <rect x="10" y="20" width="158" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="89" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Initiate download</text>
+  <text x="89" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/initiate</text>
+  <text x="89" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">OTP auto-sent · downloadRefId</text>
+  <line x1="170" y1="44" x2="212" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arB)"/>
+  <rect x="216" y="20" width="168" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="300" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Validate OTP</text>
+  <text x="300" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/validate-otp</text>
+  <text x="300" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">otp + otpIdentifier</text>
+  <line x1="386" y1="44" x2="428" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arB)"/>
+  <rect x="432" y="20" width="130" height="48" rx="8" fill="#e7f5ec" stroke="#bfe3cd"/>
+  <text x="497" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1d7a44">Consent ✓</text>
+  <text x="497" y="57" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="9.5" fill="#1d7a44">recorded by CERSAI</text>
+  <line x1="564" y1="44" x2="606" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arB)"/>
+  <rect x="610" y="20" width="102" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="661" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Get record</text>
+  <text x="661" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/get</text>
+</svg>
+<figcaption>Flow B — OTP consent: Initiate (OTP auto-sent) → Validate OTP → consent recorded by CERSAI → Get.</figcaption>
+</figure>
+
+<figure class="flow">
+<svg width="800" height="104" viewBox="0 0 800 104" role="img" aria-label="Flow C — Download with PHYSICAL consent">
+  <defs><marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98a0b3"/></marker></defs>
+  <rect x="6" y="20" width="140" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="76" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Initiate download</text>
+  <text x="76" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/initiate</text>
+  <line x1="148" y1="44" x2="182" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arC)"/>
+  <rect x="186" y="20" width="152" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="262" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Validate (PHYSICAL)</text>
+  <text x="262" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/validate</text>
+  <text x="262" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">auth factor: DOB (primary)</text>
+  <line x1="340" y1="44" x2="374" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arC)"/>
+  <rect x="378" y="20" width="168" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="462" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Upload consent doc</text>
+  <text x="462" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/upload-consent</text>
+  <text x="462" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">fileBase64</text>
+  <line x1="548" y1="44" x2="582" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arC)"/>
+  <rect x="586" y="20" width="98" height="48" rx="8" fill="#e7f5ec" stroke="#bfe3cd"/>
+  <text x="635" y="45" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1d7a44">Consent ✓</text>
+  <line x1="686" y1="44" x2="708" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arC)"/>
+  <rect x="712" y="20" width="82" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="753" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Get</text>
+  <text x="753" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#3f45c9">/download/get</text>
+</svg>
+<figcaption>Flow C — PHYSICAL consent: Initiate → Validate (auth factor) → Upload consent document → consent recorded by CERSAI → Get.</figcaption>
+</figure>
+
+<figure class="flow">
+<svg width="800" height="104" viewBox="0 0 800 104" role="img" aria-label="Flow D — Download with FACEAUTH consent">
+  <defs><marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98a0b3"/></marker></defs>
+  <rect x="6" y="20" width="140" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="76" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Initiate download</text>
+  <text x="76" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/initiate</text>
+  <line x1="148" y1="44" x2="182" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arD)"/>
+  <rect x="186" y="20" width="152" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="262" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Validate (FACEAUTH)</text>
+  <text x="262" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/validate</text>
+  <text x="262" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">auth factor: DOB (primary)</text>
+  <line x1="340" y1="44" x2="374" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arD)"/>
+  <rect x="378" y="20" width="168" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="462" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Face auth</text>
+  <text x="462" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#3f45c9">/download/face-auth</text>
+  <text x="462" y="84" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10" fill="#8b92a5">b64Photo</text>
+  <line x1="548" y1="44" x2="582" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arD)"/>
+  <rect x="586" y="20" width="98" height="48" rx="8" fill="#e7f5ec" stroke="#bfe3cd"/>
+  <text x="635" y="45" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1d7a44">Consent ✓</text>
+  <line x1="686" y1="44" x2="708" y2="44" stroke="#98a0b3" stroke-width="1.5" marker-end="url(#arD)"/>
+  <rect x="712" y="20" width="82" height="48" rx="8" fill="#eef1fe" stroke="#b9c2f4"/>
+  <text x="753" y="41" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="12" font-weight="650" fill="#1b2032">Get</text>
+  <text x="753" y="57" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="#3f45c9">/download/get</text>
+</svg>
+<figcaption>Flow D — FACEAUTH consent: Initiate → Validate (auth factor) → Face auth → consent recorded by CERSAI → Get.</figcaption>
+</figure>
+
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> /download/validate is not part of the OTP flow</div><p>The <a href="#dl-validate">Download Validate API</a> is used <strong>only</strong> in the PHYSICAL and FACEAUTH consent flows. In the OTP flow, the OTP is triggered automatically at Initiate and verified at <a href="#dl-validate-otp">Validate OTP</a> — no call to <code>/download/validate</code> is made.</p></div>
+
+<div class="eyebrow">API Reference · Search</div>
+<h2 id="search">Search API <code style="font-size:.55em;vertical-align:2px">/api/v1/search</code></h2>
+<p>Searches the CKYC registry in a single call. The modality is selected with <code>ckycInq.searchOption</code>; the identifying fields go inside <code>ckycInq.encryptedData</code> as plaintext JSON. Matches return the record's <code>ckycNo</code> and <code>ckycRefNo</code> — either can be used to initiate a download — plus a <code>searchKey</code> consumed by the Create &amp; Update service (search-before-create).</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/search</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id — honored if a valid UUID, generated when omitted, 400 if non-UUID</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<p>The body is the CERSAI search envelope. <code>encryptedData</code> depends on the chosen <code>searchOption</code>:</p>
+<div class="tbl"><table><tr><th><code>searchOption</code></th><th><code>ckycType</code></th><th><code>encryptedData</code> fields</th><th>Notes</th></tr><tr><td><code>CKYC</code></td><td>INDIVIDUAL</td><td><code>{"ckycNo": "&lt;14 digits&gt;"}</code></td><td>Verified on sandbox</td></tr><tr><td><code>OVD</code></td><td>INDIVIDUAL</td><td><code>{"ovdDetails": [{"ovdType": "&lt;code&gt;", "ovdNo": "&lt;number&gt;"}]}</code></td><td>PAN searches use <code>ovdType "C"</code>. Verified on sandbox</td></tr><tr><td><code>DEMOGRAPHIC</code></td><td>INDIVIDUAL</td><td><code>firstName</code>, <code>middleName</code>, <code>lastName</code>, <code>gender</code>, <code>dob</code> (DD-MM-YYYY), <code>relation</code>, <code>relativeFirstName</code></td><td>Verified on sandbox</td></tr><tr><td><code>MOBILE</code></td><td>INDIVIDUAL</td><td><code>{"mobile": "&lt;10 digits&gt;"}</code></td><td>Verified on sandbox</td></tr><tr><td><code>VC</code></td><td>INDIVIDUAL</td><td><code>{"ckycAlias": "&lt;alias&gt;"}</code></td><td>Alias format <code>FirstName.LastName123ST1234A@ckyc</code> — the sandbox rejects other shapes (PROXY_007)</td></tr><tr><td><code>PHOTO</code></td><td>INDIVIDUAL</td><td>Base64 photo, per the CERSAI guide</td><td>Documented by CERSAI; not exercised on the sandbox</td></tr><tr><td><code>OVD</code> · <code>DOI</code> · <code>MOBILE</code></td><td>LEGAL</td><td>OVD uses <code>documentIds[]</code>; DOI is date of incorporation</td><td>Legal-entity searches follow the same envelope (documented; not exercised on the sandbox)</td></tr></table></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> No "PAN" searchOption</div><p>The CERSAI guide documents a <code>PAN</code> searchOption, but the sandbox enum <strong>rejects it</strong> — a live call returns <code>400 PROXY_007 "Validation error: No enum match for: \"PAN\""</code>. Search by PAN using <code>searchOption "OVD"</code> with <code>ovdType "C"</code> instead (verified working).</p></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/search' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "ckycInq": {
+        "ckycType": "INDIVIDUAL",
+        "searchOption": "CKYC",
+        "encryptedData": {
+            "ckycNo": "52697020150017"
+        }
+    }
+}'</code></pre></div>
+<p>Request body per modality (same URL and headers):</p>
+<div class="tabs" data-tabs><div class="tabbar" role="tablist"><button role="tab" aria-selected="true">PAN (via OVD)</button><button role="tab" aria-selected="false">Demographic</button><button role="tab" aria-selected="false">Mobile</button><button role="tab" aria-selected="false">VC (alias)</button><button role="tab" aria-selected="false">Photo</button></div><div class="tabpanel active" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "searchOption": "OVD",
+    "encryptedData": {
+      "ovdDetails": [
+        { "ovdType": "C", "ovdNo": "AQAPD6079Q" }
+      ]
+    }
+  }
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "searchOption": "DEMOGRAPHIC",
+    "encryptedData": {
+      "firstName": "Manoranjan",
+      "middleName": "Kumar",
+      "lastName": "Dubey",
+      "gender": "M",
+      "dob": "19-11-1985",
+      "relation": "Father",
+      "relativeFirstName": "Rajesh"
+    }
+  }
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "searchOption": "MOBILE",
+    "encryptedData": {
+      "mobile": "9576786045"
+    }
+  }
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "searchOption": "VC",
+    "encryptedData": {
+      "ckycAlias": "Manoranjan.Dubey403BA001A@ckyc"
+    }
+  }
+}</code></pre></div><p>The alias must match <code>FirstName.LastName123ST1234A@ckyc</code> — any other shape is rejected by CERSAI edge validation (see the VC response tab below).</p></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "searchOption": "PHOTO",
+    "encryptedData": {
+      "photo": "&lt;Base64_Image&gt;"
+    }
+  }
+}</code></pre></div><p>Photo search is documented in the CERSAI guide and follows the same envelope; it has not been exercised on the shared sandbox.</p></div></div>
+<h4>Response <em style="font-weight:400">(live sandbox captures)</em></h4>
+<div class="tabs" data-tabs><div class="tabbar" role="tablist"><button role="tab" aria-selected="true">Match found (CKYC)</button><button role="tab" aria-selected="false">Match found (Demographic)</button><button role="tab" aria-selected="false">PAN searchOption — 400</button><button role="tab" aria-selected="false">VC alias format — 400</button></div><div class="tabpanel active" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "8ed53bdc-0e8c-4d62-b3d0-ea22c69ffe42",
+  "timestamp": "2026-07-16T09:26:36.124Z",
+  "ckycType": "INDIVIDUAL",
+  "success": true,
+  "message": "Individual entity records found",
+  "data": {
+    "searchKey": "IOV26050421169667117",
+    "results": [
+      {
+        "fullName": "Manoranjan Kumar Dubey",
+        "firstName": "Manoranjan",
+        "middleName": "Kumar",
+        "lastName": "Dubey",
+        "gender": "M",
+        "photo": "/9j/4/Z",
+        "docSubmitted": [
+          { "docName": "PAN", "docType": "C" },
+          { "docName": "Driving Licence", "docType": "D" }
+        ],
+        "lastUpdateDate": "2026-04-22T06:47:16.361035510Z",
+        "ckycNo": "52697020150017",
+        "mobile": "",
+        "email": "",
+        "searchKey": "IMO26042233352615846",
+        "ckycRefNo": "INRGPK99016315",
+        "photoId": "34136",
+        "status": "ACTIVE",
+        "remark": "",
+        "matchedOvdType": "C",
+        "matchedOvdNumber": "AQAPD6079Q"
+      }
+    ],
+    "page": 0,
+    "pageSize": 0,
+    "total": 1,
+    "totalPages": 1
+  },
+  "correlationId": "34434484-d879-4714-bfdd-6bd676813fe4"
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "d7e3b114-83a4-49eb-a25a-3678700a0262",
+  "timestamp": "2026-07-16T09:26:40.186Z",
+  "ckycType": "INDIVIDUAL",
+  "success": true,
+  "message": "Individual entity records found",
+  "data": {
+    "searchKey": "IOV26050421169667117",
+    "results": [
+      {
+        "fullName": "Manoranjan Kumar Dubey",
+        "firstName": "Manoranjan",
+        "middleName": "Kumar",
+        "lastName": "Dubey",
+        "gender": "M",
+        "photo": "/9j/4/Z",
+        "docSubmitted": [
+          { "docName": "PAN", "docType": "C" },
+          { "docName": "Driving Licence", "docType": "D" }
+        ],
+        "lastUpdateDate": "2026-04-22T06:47:16.361035510Z",
+        "ckycNo": "52697020150017",
+        "mobile": "",
+        "email": "",
+        "searchKey": "IMO26042233352615846",
+        "ckycRefNo": "INRGPK99016315",
+        "photoId": "34136",
+        "status": "ACTIVE",
+        "remark": "",
+        "matchedOvdType": "C",
+        "matchedOvdNumber": "AQAPD6079Q"
+      }
+    ],
+    "page": 0,
+    "pageSize": 0,
+    "total": 1,
+    "totalPages": 1
+  },
+  "correlationId": "13edf3de-8447-4030-86ec-60ae5b85bdc2"
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "Validation error: No enum match for: \"PAN\"",
+  "code": "PROXY_007",
+  "correlationId": "d744a395-d595-4a96-8dad-f2f373ccbead"
+}</code></pre></div><p>CERSAI's edge validation, passed through verbatim — sent with <code>searchOption "PAN"</code>. Use <code>OVD</code> + <code>ovdType "C"</code> instead.</p></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "Validation error: ckycAlias: Enter value in format: FirstName.LastName123ST1234A@ckyc",
+  "code": "PROXY_007",
+  "correlationId": "62bc8276-7e46-4f77-ad0c-a87bf0325acf"
+}</code></pre></div></div></div>
+<h4>Success Response Details</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Type</th><th>Description</th></tr><tr><td><code>data.searchKey</code></td><td>string</td><td>Search-level key — consumed by the Create &amp; Update service (search-before-create).</td></tr><tr><td><code>data.results[].ckycNo</code></td><td>string</td><td>The 14-digit CKYC number of the match. Use it to initiate a download.</td></tr><tr><td><code>data.results[].ckycRefNo</code></td><td>string</td><td>CKYC reference number — an alternate identifier accepted by Download Initiate.</td></tr><tr><td><code>data.results[].matchedOvdType</code> / <code>matchedOvdNumber</code></td><td>string</td><td>The OVD that produced the match (e.g. <code>C</code> = PAN).</td></tr><tr><td><code>data.results[].docSubmitted[]</code></td><td>array</td><td>Documents on record — <code>docName</code> + <code>docType</code> code.</td></tr><tr><td><code>data.results[].status</code></td><td>string</td><td>Record status, e.g. <code>ACTIVE</code>.</td></tr></table></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>400</td><td><code>WRAP_VALIDATION_FAILED</code></td><td>Non-UUID <code>X-Correlation-ID</code>, or a generic field (email / phone / name) fails basic format checks.</td><td>Fix the flagged field and retry. See <a href="#errors">Errors</a>.</td></tr><tr><td>400</td><td><code>PROXY_007</code></td><td>CERSAI edge validation rejected the envelope (verbatim message).</td><td>Correct the enum / format that CERSAI flags.</td></tr><tr><td>4xx/5xx</td><td><code>CKYCRR_ERROR</code></td><td>CERSAI request failed; CERSAI's error fields are included verbatim.</td><td>See <a href="#errors">Errors</a>; contact HyperVerge support with the <code>X-Correlation-ID</code> if unclear.</td></tr></table></div>
+
+<div class="eyebrow">API Reference · Download</div>
+<h2 id="dl-initiate">Download Initiate API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/initiate</code></h2>
+<p>Starts a download journey for one record. Identify the record with exactly one of <code>ckycNo</code>, <code>ckycRefNo</code> or <code>ckycAlias</code> inside <code>encryptedData</code>. The response carries the <code>downloadRefId</code> that threads every subsequent download call, plus the OTP identifiers and masked contact hints for the OTP consent flow.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/initiate</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id — reuse the same UUID for the whole download journey</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>ckycInq.ckycType</code></td><td>Mandatory</td><td>String</td><td>Entity type of the record</td><td><code>INDIVIDUAL</code> | <code>LEGAL</code></td></tr><tr><td><code>ckycInq.encryptedData.ckycNo</code></td><td>One of the three</td><td>String</td><td>14-digit CKYC number (from Search)</td><td>14 digits</td></tr><tr><td><code>ckycInq.encryptedData.ckycRefNo</code></td><td>One of the three</td><td>String</td><td>CKYC reference number (from Search)</td><td>String</td></tr><tr><td><code>ckycInq.encryptedData.ckycAlias</code></td><td>One of the three</td><td>String</td><td>Virtual CKYC alias</td><td><code>FirstName.LastName123ST1234A@ckyc</code></td></tr></table></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/initiate' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "ckycInq": {
+        "ckycType": "INDIVIDUAL",
+        "encryptedData": {
+            "ckycNo": "52697020150017"
+        }
+    }
+}'</code></pre></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "f5560555-a0cc-42c3-82df-7318f5dead39",
+  "timestamp": "2026-07-16T09:27:29.437Z",
+  "message": "Individual Entity record found for download",
+  "data": {
+    "ckycNo": "11705579041134",
+    "hasMobileNumber": true,
+    "hasEmailAddress": true,
+    "consentCheck": false,
+    "status": true,
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+    "timeStamp": "2026-05-04T06:16:16Z",
+    "otpIdentifiers": {
+      "EMAIL": "V8IEXX-OTP-20260504T061615",
+      "MOBILE": "XAIS9H-OTP-20260504T061614"
+    },
+    "mobile": "95******75",
+    "email": "de***56@mailinator.com"
+  },
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<h4>Success Response Details</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Type</th><th>Description</th></tr><tr><td><code>data.downloadRefId</code></td><td>string</td><td>Threads the whole download journey — pass it to every subsequent download call.</td></tr><tr><td><code>data.otpIdentifiers</code></td><td>object</td><td>OTP channel identifiers (<code>MOBILE</code>, <code>EMAIL</code>). Pass the chosen channel's identifier as <code>otpIdentifier</code> to Validate OTP.</td></tr><tr><td><code>data.mobile</code> / <code>data.email</code></td><td>string</td><td>Masked contact hints — show them to the customer so they know where the OTP went.</td></tr><tr><td><code>data.consentCheck</code></td><td>boolean</td><td>Whether CERSAI already holds a consent check for this record.</td></tr><tr><td><code>data.hasMobileNumber</code> / <code>data.hasEmailAddress</code></td><td>boolean</td><td>Which OTP channels are available on the record.</td></tr></table></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> OTP is sent automatically at Initiate</div><p>On the sandbox, initiating a download <strong>auto-sends the OTP</strong> to the customer's registered mobile and email — there is no separate "send OTP" call. Use <a href="#dl-resend-otp">Resend OTP</a> only if the customer needs a fresh one.</p></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Consent is once per record per RE</div><p>Per CERSAI, consent is obtained <strong>once per CKYC record per RE</strong>. Once a consent flow has completed for a record, subsequent journeys for the same record can call <a href="#dl-get">Download Get</a> directly. (Sandbox quirk: repeat Initiates for the same record return the same <code>downloadRefId</code>.)</p></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>400</td><td><code>WRAP_VALIDATION_FAILED</code></td><td>Non-UUID <code>X-Correlation-ID</code> or a generic field failing basic checks.</td><td>Fix the flagged field and retry.</td></tr><tr><td>4xx/5xx</td><td><code>PROXY_007</code> / <code>CKYCRR_ERROR</code></td><td>CERSAI rejected the request — message and fields verbatim (e.g. record not found).</td><td>See <a href="#errors">Errors</a>.</td></tr></table></div>
+
+<h2 id="dl-validate">Download Validate API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/validate</code></h2>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> PHYSICAL / FACEAUTH flows only — not used for OTP</div><p>This API is used <strong>only</strong> when the consent mode is <code>PHYSICAL</code> or <code>FACEAUTH</code>. It is <strong>not part of the OTP flow</strong>: for OTP consent, the OTP is triggered automatically at Initiate and verified at <a href="#dl-validate-otp">Validate OTP</a>. <strong>DOB is the primary auth factor</strong>; <code>BIRTHYEARPINCODE</code> and <code>RELATION</code> are also supported (all three verified on the sandbox).</p></div>
+<p>Validates the customer against the record using an auth factor, in preparation for completing consent — via <a href="#dl-upload-consent">Upload Consent</a> (PHYSICAL) or <a href="#dl-face-auth">Face Auth</a> (FACEAUTH). The <code>consentType</code> in the envelope selects which completion step follows.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/validate</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id — reuse the same UUID for the whole download journey</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>downloadRefId</code></td><td>Mandatory</td><td>String</td><td>From Download Initiate</td><td>UUID</td></tr><tr><td><code>ckycInq.ckycType</code></td><td>Mandatory</td><td>String</td><td>Entity type</td><td><code>INDIVIDUAL</code></td></tr><tr><td><code>ckycInq.consentType</code></td><td>Mandatory</td><td>String</td><td>Consent mode being pursued</td><td><code>PHYSICAL</code> | <code>FACEAUTH</code></td></tr><tr><td><code>ckycInq.encryptedData.authFactors[]</code></td><td>Mandatory</td><td>Array</td><td>One auth factor (see shapes below)</td><td>See below</td></tr></table></div>
+<div class="tbl"><table><tr><th>Auth factor</th><th>Shape</th><th>Notes</th></tr><tr><td><code>DOB</code> <span class="badge ok">Primary</span></td><td><code>{"authFactor": "DOB", "authValue": "DD-MM-YYYY"}</code></td><td>The standard factor — use it unless the DOB is unavailable</td></tr><tr><td><code>BIRTHYEARPINCODE</code></td><td><code>{"authFactor": "BIRTHYEARPINCODE", "authFactorValueObj": {"year": "…", "pincode": "…"}}</code></td><td>Birth year + PIN code of the registered address</td></tr><tr><td><code>RELATION</code></td><td><code>{"authFactor": "RELATION", "authFactorValueObj": {"firstName": "…", "middleName": "…", "lastName": "…", "relationName": "…"}}</code></td><td>Name of a related person on the record (e.g. Father)</td></tr></table></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Legal entities</div><p>For LEGAL entities, <code>consentType</code> is not applicable per CERSAI; the documented auth factors are <code>MOBILE</code>, <code>EMAIL</code>, <code>DOI</code> and <code>DOIPINCODE</code> (not exercised on the sandbox).</p></div>
+<h4>Request</h4>
+<div class="tabs" data-tabs><div class="tabbar" role="tablist"><button role="tab" aria-selected="true">PHYSICAL + DOB</button><button role="tab" aria-selected="false">PHYSICAL + BIRTHYEARPINCODE</button><button role="tab" aria-selected="false">PHYSICAL + RELATION</button><button role="tab" aria-selected="false">FACEAUTH + DOB</button></div><div class="tabpanel active" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/validate' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+    "ckycInq": {
+        "ckycType": "INDIVIDUAL",
+        "consentType": "PHYSICAL",
+        "encryptedData": {
+            "authFactors": [
+                { "authFactor": "DOB", "authValue": "19-11-1985" }
+            ]
+        }
+    }
+}'</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "consentType": "PHYSICAL",
+    "encryptedData": {
+      "authFactors": [
+        {
+          "authFactor": "BIRTHYEARPINCODE",
+          "authFactorValueObj": { "year": "1985", "pincode": "851117" }
+        }
+      ]
+    }
+  }
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "consentType": "PHYSICAL",
+    "encryptedData": {
+      "authFactors": [
+        {
+          "authFactor": "RELATION",
+          "authFactorValueObj": {
+            "firstName": "Rajesh",
+            "middleName": "",
+            "lastName": "Dubey",
+            "relationName": "Father"
+          }
+        }
+      ]
+    }
+  }
+}</code></pre></div></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "ckycInq": {
+    "ckycType": "INDIVIDUAL",
+    "consentType": "FACEAUTH",
+    "encryptedData": {
+      "authFactors": [
+        { "authFactor": "DOB", "authValue": "19-11-1985" }
+      ]
+    }
+  }
+}</code></pre></div><p>Identical envelope — only <code>consentType</code> changes. After success, complete with <a href="#dl-face-auth">Face Auth</a> instead of Upload Consent.</p></div></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "e9ef9bf3-da9c-4aad-9e69-3861eb86fb5f",
+  "timestamp": "2026-07-16T09:28:24.880Z",
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "message": "Authentication Successful",
+  "status": true,
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<p>Validation alone does <strong>not</strong> record consent — complete the flow with <a href="#dl-upload-consent">Upload Consent</a> (PHYSICAL) or <a href="#dl-face-auth">Face Auth</a> (FACEAUTH).</p>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>4xx/5xx</td><td><code>PROXY_007</code> / <code>CKYCRR_ERROR</code></td><td>CERSAI rejected the auth factor or envelope — message verbatim (e.g. authentication failed / unknown <code>downloadRefId</code>).</td><td>Correct the factor value or re-initiate; see <a href="#errors">Errors</a>.</td></tr></table></div>
+
+<h2 id="dl-validate-otp">Validate OTP API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/validate-otp</code></h2>
+<p>Verifies the OTP the customer received after <a href="#dl-initiate">Initiate</a> (or <a href="#dl-resend-otp">Resend OTP</a>). On success <strong>CERSAI records consent</strong> for this record in its registry — which is what unlocks <a href="#dl-get">Download Get</a>.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/validate-otp</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id — reuse the same UUID for the whole download journey</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>downloadRefId</code></td><td>Mandatory</td><td>String</td><td>From Download Initiate</td><td>UUID</td></tr><tr><td><code>ckycInq.encryptedData.otp</code></td><td>Mandatory</td><td>String</td><td>The OTP the customer received</td><td>Digits</td></tr><tr><td><code>ckycInq.encryptedData.otpIdentifier</code></td><td>Mandatory</td><td>String</td><td>The channel identifier from Initiate's <code>otpIdentifiers</code> (<code>MOBILE</code> or <code>EMAIL</code> value)</td><td>String</td></tr></table></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/validate-otp' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+    "ckycInq": {
+        "encryptedData": {
+            "otp": "123456",
+            "otpIdentifier": "XAIS9H-OTP-20260504T061614"
+        }
+    }
+}'</code></pre></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "16193a73-370b-4828-acd8-d890ddb38e83",
+  "timestamp": "2026-07-16T09:27:32.681Z",
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "message": "OTP Verified",
+  "status": true,
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Consent is recorded here</div><p>On <code>"OTP Verified"</code> CERSAI records consent for this CKYC record + RE in its registry, which is what unlocks <a href="#dl-get">Download Get</a>.</p></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Sandbox mock accepts any OTP</div><p>The shared sandbox verifies <strong>any</strong> OTP value. In production, an incorrect OTP returns CERSAI's OTP-mismatch error <strong>verbatim</strong> in the uniform error object — including <code>attemptsRemaining</code> when CERSAI supplies it. Do not rely on the sandbox for negative OTP testing.</p></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>4xx/5xx</td><td><code>CKYCRR_ERROR</code></td><td>CERSAI OTP mismatch / expiry — message and fields (e.g. <code>attemptsRemaining</code>) verbatim.</td><td>Re-prompt the customer; use <a href="#dl-resend-otp">Resend OTP</a> for a fresh code.</td></tr></table></div>
+
+<h2 id="dl-resend-otp">Resend OTP API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/resend-otp</code></h2>
+<p>Re-sends the OTP for an initiated download — e.g. when the first one expired or never arrived.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/resend-otp</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>downloadRefId</code></td><td>Mandatory</td><td>String</td><td>From Download Initiate</td><td>UUID</td></tr><tr><td><code>ckycInq.ckycType</code></td><td>Mandatory</td><td>String</td><td>Entity type</td><td><code>INDIVIDUAL</code></td></tr></table></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/resend-otp' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+    "ckycInq": {
+        "ckycType": "INDIVIDUAL"
+    }
+}'</code></pre></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "8302b7af-9fd3-496e-b916-2fe8bd8d6442",
+  "timestamp": "2026-07-16T09:27:31.853Z",
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "message": "OTP has been sent to the registered mobile number XXXXXX6045",
+  "status": true,
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>4xx/5xx</td><td><code>CKYCRR_ERROR</code></td><td>CERSAI resend failure (e.g. unknown <code>downloadRefId</code>, resend limit) — verbatim.</td><td>Re-initiate the download if the reference has expired.</td></tr></table></div>
+
+<h2 id="dl-upload-consent">Upload Consent API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/upload-consent</code></h2>
+<p>Completes the <strong>PHYSICAL</strong> consent flow by uploading the customer's signed consent document (Base64). Requires a prior successful <a href="#dl-validate">Validate</a> with <code>consentType "PHYSICAL"</code>. On success <strong>CERSAI records consent in its registry</strong>, unlocking <a href="#dl-get">Download Get</a>.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/upload-consent</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id — reuse the same UUID for the whole download journey</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>downloadRefId</code></td><td>Mandatory</td><td>String</td><td>From Download Initiate</td><td>UUID</td></tr><tr><td><code>ckycInq.encryptedData.fileBase64</code></td><td>Mandatory</td><td>String</td><td>The signed consent document</td><td>Base64</td></tr></table></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/upload-consent' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+    "ckycInq": {
+        "encryptedData": {
+            "fileBase64": "&lt;Base64_Document&gt;"
+        }
+    }
+}'</code></pre></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "620989ff-9b1f-4a96-b7ea-7368136cd41e",
+  "timestamp": "2026-07-16T09:28:27.438Z",
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "message": "Consent uploaded successfully",
+  "status": true,
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Consent is recorded here</div><p>On success CERSAI records consent for this record + RE in its registry — <a href="#dl-get">Download Get</a> is now available.</p></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>4xx/5xx</td><td><code>CKYCRR_ERROR</code></td><td>CERSAI rejected the upload (e.g. validation not completed, bad document) — verbatim.</td><td>Complete <a href="#dl-validate">Validate</a> first; check the document encoding.</td></tr></table></div>
+
+<h2 id="dl-face-auth">Face Auth API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/face-auth</code></h2>
+<p>Completes the <strong>FACEAUTH</strong> consent flow by submitting the customer's live photo (Base64) for verification against the record. Requires a prior successful <a href="#dl-validate">Validate</a> with <code>consentType "FACEAUTH"</code>. On success <strong>CERSAI records consent in its registry</strong>, unlocking <a href="#dl-get">Download Get</a>.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/face-auth</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id — reuse the same UUID for the whole download journey</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>downloadRefId</code></td><td>Mandatory</td><td>String</td><td>From Download Initiate</td><td>UUID</td></tr><tr><td><code>ckycInq.encryptedData.b64Photo</code></td><td>Mandatory</td><td>String</td><td>The customer's live photo</td><td>Base64</td></tr></table></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/face-auth' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+    "ckycInq": {
+        "encryptedData": {
+            "b64Photo": "&lt;Base64_Image&gt;"
+        }
+    }
+}'</code></pre></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "d00be29c-15aa-4ef1-894f-d23d8ef27356",
+  "timestamp": "2026-07-16T09:28:30.306Z",
+  "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9",
+  "message": "Face auth verified successfully",
+  "status": true,
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Consent is recorded here</div><p>On success CERSAI records consent for this record + RE in its registry — <a href="#dl-get">Download Get</a> is now available.</p></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>4xx/5xx</td><td><code>CKYCRR_ERROR</code></td><td>CERSAI rejected the photo or face match — verbatim.</td><td>Retake the photo and retry, or fall back to the PHYSICAL flow.</td></tr></table></div>
+
+<h2 id="dl-get">Download Get API <code style="font-size:.55em;vertical-align:2px">/api/v1/download/get</code></h2>
+<p>Fetches the full KYC record for a download journey. The request is <strong>forwarded to CERSAI verbatim</strong>; consent is enforced by CERSAI's registry — it succeeds only after one of the three consent flows has completed for the record, otherwise CERSAI's own consent error is returned verbatim.</p>
+<h4>API URL</h4><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">{{Hyperverge_BASE_URL}}/api/v1/download/get</code></pre></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on URL</div><p>Replace <code>{{Hyperverge_BASE_URL}}</code> with the base URL shared by HyperVerge during onboarding.</p></div>
+<h4>Method — <code>POST</code></h4><h4>Authentication</h4><p>You need an API key (<code>X-API-Key</code>) from HyperVerge to access this API.</p><h4>Headers</h4><div class="tbl"><table><tr><th>Header</th><th>Mandatory / Optional</th><th>Description</th><th>Input Format</th></tr><tr><td><code>X-API-Key</code></td><td>Mandatory</td><td>The API key shared by HyperVerge</td><td>Unique string value</td></tr><tr><td><code>Content-Type</code></td><td>Mandatory</td><td>Defines the media type for the request payload</td><td><code>application/json</code></td></tr><tr><td><code>X-Correlation-ID</code></td><td>Optional</td><td>Journey tracking id</td><td>UUID v4</td></tr></table></div>
+<h4>Inputs</h4>
+<div class="tbl"><table><tr><th>Parameter</th><th>Mandatory / Optional</th><th>Type</th><th>Description</th><th>Input Format</th></tr><tr><td><code>downloadRefId</code></td><td>Mandatory</td><td>String</td><td>From Download Initiate</td><td>UUID</td></tr></table></div>
+<h4>Request</h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-sh">curl --location --request POST '{{Hyperverge_BASE_URL}}/api/v1/download/get' \
+--header 'X-API-Key: &lt;Enter_the_API_Key&gt;' \
+--header 'X-Correlation-ID: &lt;UUID&gt;' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "downloadRefId": "cf33a823-3ffc-44f1-bdd0-0d61f190d9e9"
+}'</code></pre></div>
+<h4>Success Response <em style="font-weight:400">(live sandbox capture)</em></h4>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "reId": "IN0106",
+  "requestId": "66361217-91b2-4d4d-aa84-a2dc9c6522be",
+  "timestamp": "2026-05-04T06:42:33.664901906Z",
+  "downloadRefId": "40ef3ad6-2162-4f21-a7ed-727bee055241",
+  "ckycType": "",
+  "success": true,
+  "message": "CKYC data fetched successfully",
+  "ckycNo": "52697020150017",
+  "status": "KYC Record Found",
+  "data": {
+    "searchResult": {
+      "status": "ACTIVE",
+      "name": "Manoranjan Kumar Dubey",
+      "ckycNo": "52697020150017",
+      "lastUpdatedOn": "30-04-2026",
+      "confidenceLevel": "Assured",
+      "confidenceScore": 56.42,
+      "kycAccountType": "NORMAL",
+      "prohibitedLists": { "nameReflectedIn": [] },
+      "verification": { "verifiedByRE": true, "verifiedByCERSAI": true },
+      "ckycAlias": "manoranjan.dubey403BA001A@ckyc"
+    },
+    "kycDetails": {
+      "demographicDetails": {
+        "nameDetails": {
+          "title": "MR",
+          "firstName": "Manoranjan",
+          "middleName": "Kumar",
+          "lastName": "Dubey",
+          "photoAvailable": true
+        },
+        "photo": "/9j/4AAQS...",
+        "dob": "19-11-1985",
+        "gender": "M",
+        "panCard": {
+          "pan": "AQAPD6079Q",
+          "panVerified": true,
+          "panImage": true,
+          "image": "/9j/4AAQSkZJR...",
+          "description": "PAN"
+        }
+
+        // … full KYC record continues: maiden/mother name, residency, nationality,
+        // proofOfIdentityAndAddress (OVDs + Base64 documents), addressDetails
+        // (permanent + current with POA documents), contactDetails,
+        // relatedPartyDetails, clientRERelationship (download/update history) …
+
+      },
+      "proofOfIdentityAndAddress": { "ovdDetails": [ "…" ], "documents": [ "…" ] },
+      "addressDetails": { "…": "…" },
+      "contactDetails": { "…": "…" },
+      "clientRERelationship": { "noOfTimesDownloaded": 16, "transactions": [ "…" ] }
+    },
+    "docDetails": null
+  },
+  "correlationId": "a2e6a357-1126-4900-9c35-96a5252597a6"
+}</code></pre></div>
+<p>The record is CERSAI's decrypted body verbatim — demographic details, OVDs with Base64 document images, addresses, contacts and the record's RE relationship history.</p>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> Records are never persisted</div><p>The service streams the decrypted record back to you and stores nothing of its content — no PII or decrypted CERSAI data is ever logged or persisted. Persist the record on your side if you need it again.</p></div>
+<h4>Error Responses</h4>
+<div class="tbl"><table><tr><th>Status Code</th><th>Code</th><th>Description</th><th>Resolution</th></tr><tr><td>401</td><td><code>WRAP_UNAUTHORIZED</code></td><td>Missing or invalid <code>X-API-Key</code>.</td><td>Send the API key shared by HyperVerge.</td></tr><tr><td>4xx/5xx</td><td><code>CKYCRR_ERROR</code></td><td>CERSAI fetch failure — verbatim, including CERSAI's own consent-not-established error.</td><td>Complete one of the three consent flows if consent is missing; otherwise retry and contact HyperVerge support with the <code>X-Correlation-ID</code> if it persists.</td></tr></table></div>
+
+<div class="eyebrow">Reference</div><h2 id="errors">Errors</h2>
+<p>Every failure returns the <a href="#error-contract">uniform error object</a> — <code>message</code>, <code>code</code>, any CERSAI error fields verbatim, and <code>correlationId</code>. There is no <code>source</code> field; whether an error originated at the edge or at CERSAI is visible from the <code>code</code>.</p>
+<div class="tbl"><table><tr><th>Code</th><th>HTTP</th><th>Origin</th><th>Meaning</th></tr><tr><td><code>WRAP_UNAUTHORIZED</code></td><td>401</td><td>Service edge</td><td>Missing or invalid <code>X-API-Key</code></td></tr><tr><td><code>WRAP_VALIDATION_FAILED</code></td><td>400</td><td>Service edge</td><td>Non-UUID <code>X-Correlation-ID</code>, generic field format (email / phone / name), or the XSS/SQLi input guard</td></tr><tr><td><code>PROXY_007</code></td><td>400</td><td>CERSAI (verbatim)</td><td>CERSAI edge validation — enum / format mismatch in the envelope</td></tr><tr><td><code>CKYCRR_ERROR</code></td><td>4xx / 5xx</td><td>CERSAI (verbatim)</td><td>CERSAI request failed — CERSAI's error fields (e.g. <code>fault</code>, <code>attemptsRemaining</code>) are included verbatim</td></tr></table></div>
+<div class="note warn"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1L8 1z" opacity=".25"/><path d="M7.25 6h1.5v4h-1.5zM8 11.4a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg> Note on CERSAI error messages</div><p>CERSAI may update error response messages without prior notice. Treat the messages listed here as indicative; do not build logic that depends on their exact wording.</p></div>
+<h4>Live examples</h4>
+<div class="tabs" data-tabs><div class="tabbar" role="tablist"><button role="tab" aria-selected="true">Non-UUID correlation id</button><button role="tab" aria-selected="false">Malformed email</button><button role="tab" aria-selected="false">Missing API key</button><button role="tab" aria-selected="false">CERSAI edge (PROXY_007)</button><button role="tab" aria-selected="false">CERSAI fault (CKYCRR_ERROR)</button></div><div class="tabpanel active" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "X-Correlation-ID must be a valid UUID",
+  "code": "WRAP_VALIDATION_FAILED",
+  "correlationId": "a3939ba1-3906-45d8-8c4d-d85b7255be35"
+}</code></pre></div><p>HTTP 400 — sent with <code>X-Correlation-ID: not-a-uuid</code>. The service generates a fresh UUID for the response's <code>correlationId</code>.</p></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "Validation failed — ckycInq.encryptedData.email: invalid email address",
+  "code": "WRAP_VALIDATION_FAILED",
+  "correlationId": "f80c0566-f344-4caf-8d1f-ca26c3b6b1ea"
+}</code></pre></div><p>HTTP 400 — the generic edge validation (email / phone / name formats only).</p></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "Missing X-API-Key header",
+  "code": "WRAP_UNAUTHORIZED",
+  "correlationId": "f57b4bea-699c-452e-b59c-2a8a4c783380"
+}</code></pre></div><p>HTTP 401.</p></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "message": "Validation error: No enum match for: \"PAN\"",
+  "code": "PROXY_007",
+  "correlationId": "d744a395-d595-4a96-8dad-f2f373ccbead"
+}</code></pre></div><p>HTTP 400 — CERSAI's own edge validation, passed through verbatim (here: the unsupported <code>searchOption "PAN"</code>).</p></div><div class="tabpanel" role="tabpanel"><div class="code"><button class="copy" type="button">Copy</button><pre><code class="lang-json">{
+  "fault": {
+    "faultstring": "Execution of JS-PlainSchemaValidation failed with error: Exception thrown from JavaScript : TypeError: Cannot read property \"$ref\" from undefined (JS_PlainSchemaValidation_js#2121)",
+    "detail": {
+      "errorcode": "steps.javascript.ScriptExecutionFailed"
+    }
+  },
+  "message": "CERSAI request failed",
+  "code": "CKYCRR_ERROR",
+  "correlationId": "6e990132-2b12-46c6-9a35-c4b0ab986292"
+}</code></pre></div><p>HTTP 500 — an upstream gateway fault (here triggered by an empty envelope). Note the <code>fault</code> object: CERSAI's error fields are carried through <strong>verbatim</strong> alongside the uniform <code>message</code> / <code>code</code>.</p></div></div>
+<div class="note info"><div class="nt"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" opacity=".2"/><path d="M8 4.5a1 1 0 110 2 1 1 0 010-2zM7.25 7.5h1.5v4h-1.5z"/></svg> HyperVerge control-plane gate</div><p>Each call is metered against the HyperVerge control plane. The request is blocked <strong>only</strong> when the control plane returns <code>401</code>, <code>403</code> or <code>429</code>. Any other control-plane outcome (5xx, unexpected status, transport failure) never blocks your request — it proceeds to CERSAI unconditionally.</p></div>
+
+<div class="eyebrow">Service</div><h2 id="health">Health APIs</h2>
+<p>Liveness and readiness probes. <strong>No credentials required.</strong></p>
+<div class="endpoint"><span class="method get">GET</span><code>/health</code></div>
+<p>Liveness — returns <code>200</code> whenever the process is alive.</p>
+<div class="endpoint"><span class="method get">GET</span><code>/health/ready</code></div>
+<p>Readiness — returns <code>200</code> only when the service can serve traffic (configuration loaded, HyperVerge control plane DNS resolvable); <code>503</code> otherwise.</p>
+
+  <footer>
+    <span class="lockup"><svg class="hv-mark" width="22" height="19" viewBox="0 0 120 104" fill="#3b3f46" aria-hidden="true"><polygon points="6,11 9.5,4 13,11 13,93 9.5,100 6,93"/><polygon points="21,14 30,4 39,14 39,90 30,100 21,90"/><rect x="39" y="46" width="42" height="16"/><rect x="45" y="68" width="30" height="5"/><polygon points="81,14 90,4 99,14 99,90 90,100 81,90"/><polygon points="107,11 110.5,4 114,11 114,93 110.5,100 107,93"/></svg> HYPERVERGE</span>
+    <span>CKYC Search &amp; Download — API Documentation</span>
+    <span>Confidential — for integration partners</span>
+  </footer>
+</main>
+
+<nav class="toc" aria-label="On this page">
+  <div class="toct">On this page</div>
+  <a href="#objective">Objective</a>
+  <a href="#conventions">Common conventions</a>
+  <a href="#flows">Consent flows at a glance</a>
+  <div class="tocg">Search</div>
+  <a class="sub" href="#search">Search API</a>
+  <div class="tocg">Download</div>
+  <a class="sub" href="#dl-initiate">Download Initiate API</a>
+  <a class="sub" href="#dl-validate">Download Validate API</a>
+  <a class="sub" href="#dl-validate-otp">Validate OTP API</a>
+  <a class="sub" href="#dl-resend-otp">Resend OTP API</a>
+  <a class="sub" href="#dl-upload-consent">Upload Consent API</a>
+  <a class="sub" href="#dl-face-auth">Face Auth API</a>
+  <a class="sub" href="#dl-get">Download Get API</a>
+  <div class="tocg">Reference</div>
+  <a class="sub" href="#errors">Errors</a>
+  <div class="tocg">Service</div>
+  <a class="sub" href="#health">Health APIs</a>
+</nav>
+</div>
+
+<script>
+(function(){
+  // syntax highlighting: strings + keys for JSON, strings + flags for shell
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  document.querySelectorAll('.code code').forEach(function(el){
+    var t = esc(el.textContent);
+    if(el.classList.contains('lang-json')){
+      t = t.replace(/("(?:[^"\\]|\\.)*")(\s*:)?/g, function(m,str,colon){
+        return colon ? '<span class="k">'+str+'</span>'+colon : '<span class="s">'+str+'</span>';
+      });
+      t = t.replace(/(^|[^:])(\/\/.*)$/gm,'$1<span class="c">$2</span>');
+    } else {
+      t = t.replace(/(&#39;[^&]*?&#39;|'[^']*')/g,'<span class="s">$1</span>')
+           .replace(/(^|\s)(--[a-z0-9-]+|-k|-s|-X)(?=\s|$)/g,'$1<span class="f">$2</span>')
+           .replace(/^(#.*)$/gm,'<span class="c">$1</span>')
+           .replace(/(\\\n)/g,'<span class="f">$1</span>');
+    }
+    el.innerHTML = t;
+  });
+
+  // copy buttons
+  document.querySelectorAll('.code').forEach(function(box){
+    var btn = box.querySelector('.copy'), pre = box.querySelector('pre');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(pre.textContent).then(function(){
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 1600);
+      });
+    });
+  });
+
+  // tabs
+  document.querySelectorAll('[data-tabs]').forEach(function(w){
+    var tabs = w.querySelectorAll('[role="tab"]'), panels = w.querySelectorAll('.tabpanel');
+    panels.forEach(function(pn,j){ if(tabs[j]) pn.setAttribute('data-tabname', tabs[j].textContent); });
+    tabs.forEach(function(tab,i){
+      tab.addEventListener('click', function(){
+        tabs.forEach(function(t,j){
+          t.setAttribute('aria-selected', i===j ? 'true':'false');
+          panels[j].classList.toggle('active', i===j);
+        });
+      });
+    });
+  });
+
+  // TOC active state
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('on'); });
+        var a = map[e.target.id];
+        if(a) a.classList.add('on');
+      }
+    });
+  }, {rootMargin:'-10% 0px -75% 0px'});
+  Object.keys(map).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) obs.observe(el);
+  });
+})();
+</script>
